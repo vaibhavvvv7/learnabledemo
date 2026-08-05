@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const features = [
   {
     icon: "✦",
@@ -24,13 +26,13 @@ const features = [
 
 function Logo() {
   return (
-    <a className="logo" href="#top" aria-label="LearnAble home">
+    <Link className="logo" href="/" aria-label="LearnAble home">
       <span className="logo-mark" aria-hidden="true">
         <span />
         <span />
       </span>
       <span>LearnAble</span>
-    </a>
+    </Link>
   );
 }
 
@@ -46,9 +48,10 @@ function Navigation() {
         <nav aria-label="Main navigation">
           <a href="#features">Why LearnAble</a>
           <a href="#about">Our approach</a>
-          <a className="nav-cta" href="#get-started">
+          <Link href="/login">Log in</Link>
+          <Link className="nav-cta" href="/register">
             Get started
-          </a>
+          </Link>
         </nav>
       </div>
     </header>
@@ -110,10 +113,12 @@ function Hero() {
           LearnAble is an inclusive, AI-powered homeschooling platform designed to help children of all abilities feel confident, capable, and excited to learn.
         </p>
         <div className="hero-actions" id="get-started">
-          <a className="button button-primary" href="mailto:hello@learnable.education?subject=Join%20the%20LearnAble%20early%20access%20list">
+          <Link className="button button-primary" href="/register">
             Get started <ArrowIcon />
-          </a>
-          <a className="button button-secondary" href="#features">Learn more</a>
+          </Link>
+          <Link className="button button-secondary" href="/login">
+            Log in
+          </Link>
         </div>
         <p className="trust-line"><span aria-hidden="true">✓</span> Thoughtfully designed for visual, hearing, cognitive, developmental, and physical accessibility.</p>
       </div>
