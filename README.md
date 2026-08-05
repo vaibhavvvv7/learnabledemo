@@ -2,62 +2,114 @@
 
 **Empowering Every Child to Learn Their Way.**
 
-LearnAble is an inclusive, AI-powered homeschooling platform designed for children of all abilities, including those with visual, hearing, cognitive, developmental, and physical disabilities. This repository contains the initial production-ready project foundation and accessible marketing homepage.
+LearnAble is an inclusive, AI-powered homeschooling platform designed for children of all abilities, including those with visual, hearing, cognitive, developmental, and physical disabilities. This repository contains the production-ready project foundation and accessible marketing homepage.
 
-## Technology
+---
 
-- Next.js 16 with the App Router
-- React 19
-- TypeScript
-- Tailwind CSS 4
-- ESLint
+## Technology Stack
 
-## Getting started
+- **Framework:** Next.js 16 (App Router)
+- **UI:** React 19
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS 4
+- **Linter:** ESLint
 
-Install Node.js 20.9 or newer, clone the repository, and install dependencies:
+---
+
+## Project Structure
+
+```
+src/
+├── app/
+│   ├── favicon.ico
+│   ├── globals.css         # Design tokens & responsive styles
+│   ├── layout.tsx          # Root layout with accessibility metadata
+│   └── page.tsx            # Main landing page entry point
+└── components/
+    ├── Logo.tsx            # Accessible brand logo mark
+    ├── Navigation.tsx      # Main site navigation bar
+    ├── Hero.tsx            # Hero section with CTA & trust badges
+    ├── LearningCard.tsx    # Interactive lesson preview visual card
+    ├── Features.tsx        # Modular feature cards
+    ├── About.tsx           # Approach & mission section
+    └── Footer.tsx          # Site footer
+```
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 20.9 or newer
+
+### Installation
+
+Clone the repository and install dependencies:
 
 ```bash
-git clone https://github.com/vinodkumar1947/learnable.git
-cd learnable
+git clone https://github.com/vaibhavvvv7/learnabledemo.git
+cd learnabledemo
 npm install
 ```
 
-Start the local development server:
+---
+
+## Development & Build Commands
 
 ```bash
-npm run dev
+npm run dev     # Start local development server (http://localhost:3000)
+npm run lint    # Run ESLint validation
+npm run build   # Create optimized production build
+npm run start   # Serve production build locally
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in a browser.
+---
 
-## Commands
+## Branch & Pull Request Workflow
 
-```bash
-npm run dev     # Start the development server
-npm run lint    # Run ESLint
-npm run build   # Create an optimized production build
-npm run start   # Serve the production build
-```
+To contribute or work on feature tickets:
 
-## Deployment
+1. Create a feature or chore branch from `main`:
+   ```bash
+   git checkout -b feature/LA-XXX-description
+   # or for maintenance/review tasks:
+   git checkout -b chore/LA-001-project-review
+   ```
+2. Implement and test your changes locally.
+3. Validate code quality before pushing:
+   ```bash
+   npm run lint
+   npm run build
+   ```
+4. Commit and push your branch:
+   ```bash
+   git push -u origin feature/LA-XXX-description
+   ```
+5. Open a Pull Request (PR) targeting the `main` branch. **Never push directly to `main`.**
 
-### Vercel dashboard
+---
 
-1. Sign in to [Vercel](https://vercel.com) and select **Add New → Project**.
-2. Import the `vinodkumar1947/learnable` GitHub repository.
-3. Keep the detected **Next.js** framework preset and default build settings.
-4. Select **Deploy**. No environment variables are required for this foundation.
-5. In **Project Settings → Git**, confirm the production branch is `main`. Future pushes to `main` will deploy automatically.
+## Vercel Deployment
 
-### Vercel CLI
+This project is configured for automated deployments on [Vercel](https://vercel.com).
 
-```bash
-npx vercel
-npx vercel --prod
-```
+### Automatic Deployments
+- Pushes to the `main` branch automatically deploy to production.
+- Pull Requests generate isolated Vercel Preview Deployments for code review.
 
-Follow the prompts to link or create the Vercel project. Vercel will detect the Next.js configuration automatically.
+### Vercel Dashboard Setup
+1. Import the `vaibhavvvv7/learnabledemo` GitHub repository in Vercel.
+2. Select **Next.js** framework preset.
+3. Deploy with default build settings (`npm run build`).
 
-## Accessibility foundation
+---
 
-The landing page uses semantic landmarks, keyboard-visible focus styles, a skip link, readable contrast, responsive layouts, touch-friendly controls, and reduced-motion support. Accessibility should continue to be tested as product functionality is added.
+## Accessibility Foundation
+
+The application incorporates key accessibility features out of the box:
+- Semantic HTML5 landmarks (`header`, `nav`, `main`, `footer`, `article`, `section`)
+- Skip-to-content keyboard link (`.skip-link`)
+- Visible keyboard focus indicators (`:focus-visible`)
+- Reduced-motion support (`prefers-reduced-motion`)
+- WCAG-compliant color contrast ratios
