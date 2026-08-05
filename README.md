@@ -2,25 +2,57 @@
 
 **Empowering Every Child to Learn Their Way.**
 
-LearnAble is an inclusive, AI-powered homeschooling platform designed for children of all abilities, including those with visual, hearing, cognitive, developmental, and physical disabilities. This repository contains the initial production-ready project foundation and accessible marketing homepage.
+LearnAble is an inclusive, AI-powered homeschooling platform designed for children of all abilities, including those with visual, hearing, cognitive, developmental, and physical disabilities. This repository contains the project foundation, accessible marketing homepage, parent registration/login, and protected parent dashboard.
 
-## Technology
+---
 
-- Next.js 16 with the App Router
-- React 19
-- TypeScript
-- Tailwind CSS 4
-- ESLint
+## Technology Stack
 
-## Getting started
+- **Framework:** Next.js 16 (App Router)
+- **UI:** React 19
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS 4
+- **Linter:** ESLint
+- **Authentication:** Supabase Auth (with local fallback provider)
+
+---
+
+## Environment Variables Configuration
+
+Copy `.env.example` to `.env.local` for local development:
+
+```bash
+cp .env.example .env.local
+```
+
+### Environment Variable Names:
+```env
+NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-anon-key-here
+```
+
+### Vercel Deployment Setup:
+1. In your Vercel Project Dashboard, navigate to **Settings → Environment Variables**.
+2. Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+3. Re-deploy the application.
+
+*Note: If environment variables are omitted during local review, the application seamlessly utilizes an in-memory & local-storage session provider for offline testing.*
+
+---
+
+## Getting Started
+
+### Installation
 
 Install Node.js 20.9 or newer, clone the repository, and install dependencies:
 
 ```bash
-git clone https://github.com/vinodkumar1947/learnable.git
-cd learnable
+git clone https://github.com/vaibhavvvv7/learnabledemo.git
+cd learnabledemo
 npm install
 ```
+
+### Local Development
 
 Start the local development server:
 
@@ -28,36 +60,55 @@ Start the local development server:
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in a browser.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+---
 
 ## Commands
 
 ```bash
-npm run dev     # Start the development server
-npm run lint    # Run ESLint
-npm run build   # Create an optimized production build
-npm run start   # Serve the production build
+npm run dev     # Start local development server (http://localhost:3000)
+npm run lint    # Run ESLint validation
+npm run build   # Create optimized production build
+npm run start   # Serve production build locally
 ```
 
-## Deployment
+---
 
-### Vercel dashboard
+## Protected Routes & Testing Instructions
 
-1. Sign in to [Vercel](https://vercel.com) and select **Add New → Project**.
-2. Import the `vinodkumar1947/learnable` GitHub repository.
-3. Keep the detected **Next.js** framework preset and default build settings.
-4. Select **Deploy**. No environment variables are required for this foundation.
-5. In **Project Settings → Git**, confirm the production branch is `main`. Future pushes to `main` will deploy automatically.
+- **Public Routes:** `/` (Landing Page), `/login`, `/register`
+- **Protected Route:** `/dashboard`
 
-### Vercel CLI
+### Testing Authentication & Protection:
+1. **Registration:** Visit `/register`, fill out First Name, Last Name, Email, and Password (8+ characters). Click **Create Account** to register and automatically enter the protected `/dashboard`.
+2. **Session Persistence:** Refresh the page on `/dashboard`. The session will remain active.
+3. **Logout:** Click **Log out** in the header. The session will terminate and redirect to the homepage (`/`).
+4. **Protected Redirect:** Attempt visiting `/dashboard` directly while logged out. You will be automatically redirected to `/login`.
+5. **Login:** Visit `/login` and sign in using your registered credentials (e.g. `parent@example.com` / `password123`).
 
-```bash
-npx vercel
-npx vercel --prod
-```
+---
 
-Follow the prompts to link or create the Vercel project. Vercel will detect the Next.js configuration automatically.
+## Branch & Pull Request Workflow
 
-## Accessibility foundation
+1. Create a feature branch:
+   ```bash
+   git checkout -b feature/LA-004-parent-authentication
+   ```
+2. Run validation commands before pushing:
+   ```bash
+   npm run lint
+   npm run build
+   ```
+3. Commit and push to GitHub, then open a Pull Request.
 
-The landing page uses semantic landmarks, keyboard-visible focus styles, a skip link, readable contrast, responsive layouts, touch-friendly controls, and reduced-motion support. Accessibility should continue to be tested as product functionality is added.
+---
+
+## Accessibility Foundation
+
+The application incorporates key accessibility features:
+- Semantic HTML5 landmarks (`header`, `nav`, `main`, `footer`, `section`, `aside`)
+- Skip-to-content keyboard link (`.skip-link`)
+- Visible keyboard focus indicators (`:focus-visible`)
+- Reduced-motion support (`prefers-reduced-motion`)
+- WCAG-compliant color contrast ratios
